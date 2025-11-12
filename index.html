@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cub & Cuddle Recharge</title>
+  <style>
+    :root{
+      --pink:#ffb6c1;
+      --accent:#E2136E;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --bg:#f6f7fb;
+    }
+    body{font-family: "Helvetica Neue", Arial, sans-serif; background:var(--bg); color:#111; margin:0; padding:20px;}
+    .wrap{max-width:900px;margin:24px auto;padding:24px;border-radius:12px;background:linear-gradient(180deg,#fff,#fff);box-shadow:0 8px 30px rgba(0,0,0,0.06);}
+    header{display:flex;align-items:center;gap:12px;padding-bottom:8px;border-bottom:1px solid #f0e6e9}
+    .logo {background:var(--pink);color:#fff;padding:10px 14px;border-radius:10px;font-weight:700;font-size:18px}
+    h1{font-size:20px;margin:0}
+    p.lead{color:var(--muted);margin-top:6px}
+
+    .content{display:grid;grid-template-columns:1fr 360px;gap:24px;margin-top:18px}
+    @media(max-width:880px){ .content{grid-template-columns:1fr;}}
+    .left{padding:12px}
+    .right{padding:16px;background:var(--card);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.03)}
+
+    .section-title{font-weight:700;color:var(--accent);margin-bottom:8px}
+    label{display:block;margin-top:10px;font-weight:600;color:#333}
+    input[type="text"], input[type="email"], input[type="tel"], input[type="number"], select, textarea{
+      width:100%;padding:10px;border-radius:8px;border:1px solid #e6e6e9;margin-top:6px;font-size:14px;
+    }
+    .note{font-size:13px;color:var(--muted);margin-top:8px}
+    button.primary{background:var(--accent);color:#fff;padding:12px 14px;border:none;border-radius:8px;cursor:pointer;margin-top:12px;font-weight:700;width:100%}
+    .small-btn{background:#ffecf3;border:1px solid #ffd7ea;color:var(--accent);padding:8px 10px;border-radius:8px;cursor:pointer}
+    .info-box{background:#fff5f8;border-left:4px solid #ffd0e4;padding:10px;border-radius:8px;color:#6b283b;margin-top:10px;font-size:14px}
+    .success{background:#ecfdf5;border-left:4px solid #10b981;color:#065f46;padding:10px;border-radius:8px;margin-top:10px}
+    .error{background:#fff1f2;border-left:4px solid #f43f5e;color:#7f1d1d;padding:10px;border-radius:8px;margin-top:10px}
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+    .brand-small{font-weight:700;color:var(--accent)}
+    .field-row{display:flex;gap:8px}
+    .field-row > * {flex:1}
+    .muted-2{font-size:13px;color:#7b7f87;margin-top:6px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">Cub & Cuddle</div>
+      <div>
+        <h1>Cub & Cuddle Recharge</h1>
+        <p class="lead">Quick manual mobile top-up — pay to our bKash number and confirm your order here.</p>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- LEFT: info & instructions -->
+      <div class="left">
+        <div class="section">
+          <div class="section-title">How it works (Manual bKash flow)</div>
+          <ol>
+            <li>Send payment to our bKash number: <strong>01328397540</strong> (Account name: <em>MD SOHAN MONDAL</em>).</li>
+            <li>Copy the bKash Transaction ID (Txn ID) you get after sending money.</li>
+            <li>Fill the order form on the right and submit with that Txn ID.</li>
+            <li>We will verify the Txn and top-up your requested number manually. You will receive confirmation by email: <strong>cubcuddle99@gmail.com</strong>.</li>
+          </ol>
+          <div class="info-box">
+            <strong>Note:</strong> For faster service, send a screenshot of the bKash success SMS/receipt to our WhatsApp after submitting the form.
+          </div>
+        </div>
+
+        <div style="margin-top:18px">
+          <div class="section-title">Pricing & Refund</div>
+          <p class="muted-2">You pay the exact recharge amount (no hidden charge). In case of provider failure or wrong txn, we will contact you and refund or retry as per agreement.</p>
+        </div>
+
+        <div style="margin-top:18px">
+          <div class="section-title">Contact & Support</div>
+          <p class="muted-2">Operator: MD SOHAN MONDAL — <strong>01328397540</strong><br>
+          Email: <strong>cubcuddle99@gmail.com</strong></p>
+          <p class="muted-2">WhatsApp quick link (open on phone): <a href="https://wa.me/8801328397540" target="_blank">Chat on WhatsApp</a></p>
+        </div>
+      </div>
+
+      <!-- RIGHT: order form -->
+      <div class="right">
+        <div class="section-title">Place Recharge Order</div>
+
+        <!-- ==== SET FORM ACTION ==== -->
+        <!-- OPTION A: Formspree (email). Replace YOUR_FORMSPREE_ID below with your Formspree form ID
+             OPTION B: Google Apps Script URL (to save in Google Sheet). Replace YOUR_WEBAPP_URL -->
+        <!-- By default action uses Formspree placeholder. See instructions below to enable. -->
+
+        <form id="orderForm" method="POST" action="https://formspree.io/f/YOUR_FORMSPREE_ID">
+          <label>Customer Name</label>
+          <input type="text" name="customer_name" id="customer_name" placeholder="আপনার নাম" required>
+
+          <label>Mobile to Top-up</label>
+          <input type="tel" name="msisdn" id="msisdn" placeholder="01XXXXXXXXX" pattern="[0-9]{11}" required>
+
+          <div class="field-row">
+            <div>
+              <label>Operator</label>
+              <select name="operator" id="operator" required>
+                <option value="">-- Select Operator --</option>
+                <option>Grameenphone</option>
+                <option>Robi</option>
+                <option>Banglalink</option>
+                <option>Teletalk</option>
+                <option>Airtel</option>
+              </select>
+            </div>
+            <div>
+              <label>Amount (৳)</label>
+              <input type="number" name="amount" id="amount" min="10" placeholder="e.g., 50" required>
+            </div>
+          </div>
+
+          <label>bKash Transaction ID (Txn ID)</label>
+          <input type="text" name="txn_id" id="txn_id" placeholder="Example: 0123456789" required>
+
+          <label>Customer Email (optional)</label>
+          <input type="email" name="customer_email" id="customer_email" placeholder="you@example.com">
+
+          <!-- Hidden fields with seller info -->
+          <input type="hidden" name="seller_name" value="MD SOHAN MONDAL">
+          <input type="hidden" name="seller_bkash" value="01328397540">
+
+          <button type="submit" class="primary">Confirm Order & Submit</button>
+        </form>
+
+        <div id="status" style="display:none"></div>
+
+        <div class="note" style="margin-top:12px">
+          After you submit the form, we will verify payment and process top-up. You will receive email confirmation at the address you provide (or to <strong>cubcuddle99@gmail.com</strong>).
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div>© 2025 <span class="brand-small">Cub & Cuddle Recharge</span> — Managed by MD SOHAN MONDAL</div>
+    </footer>
+  </div>
+
+  <script>
+    // Optional: intercept form submission and show friendly message.
+    (function(){
+      const form = document.getElementById('orderForm');
+      const statusBox = document.getElementById('status');
+
+      form.addEventListener('submit', function(e){
+        // If using Formspree or Google Apps Script action, default POST will send.
+        // Here we show a friendly message and allow submit to proceed.
+        statusBox.style.display = 'block';
+        statusBox.className = '';
+        statusBox.innerText = 'Submitting order... Please wait.';
+        statusBox.style.marginTop = '10px';
+
+        // optional: could add AJAX submit here if you want to handle response client-side.
+        // For simplicity we allow the form to POST normally.
+      });
+    })();
+  </script>
+</body>
+</html>
